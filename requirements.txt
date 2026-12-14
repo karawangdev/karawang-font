@@ -1,0 +1,5 @@
+fonttools>=4.60.0
+brotli>=1.1.0
+cffsubr>=0.4.0
+cu2qu>=1.6.7
+skia-pathops>=0.9.0

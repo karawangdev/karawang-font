@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KarawangSans — Playground</title>
+  <link rel="stylesheet" href="dist/css/karawang-sans.css" />
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&display=swap" />
+  <style>
+    @font-face {
+      font-family: 'PlusJakartaSansBase';
+      src: url('upstream/fonts/ttf/PlusJakartaSans-Regular.ttf') format('truetype');
+      font-weight: 400;
+    }
+    @font-face {
+      font-family: 'PlusJakartaSansBase';
+      src: url('upstream/fonts/ttf/PlusJakartaSans-SemiBold.ttf') format('truetype');
+      font-weight: 600;
+    }
+    @font-face {
+      font-family: 'PlusJakartaSansBase';
+      src: url('upstream/fonts/ttf/PlusJakartaSans-Bold.ttf') format('truetype');
+      font-weight: 700;
+    }
+    :root {
+      --bg: #0b0d11;
+      --surface: #131720;
+      --border: #232a38;
+      --text: #eef2f8;
+      --muted: #8b95a7;
+      --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'KarawangSans', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 40px 24px 72px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+    .subtitle {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn:hover { border-color: var(--accent); }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .controls label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    select {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-family: inherit;
+      font-size: 13px;
+    }
+    input[type="range"] { accent-color: var(--accent); width: 110px; }
+    input[type="checkbox"] { accent-color: var(--accent); }
+    .compare {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .compare.single { grid-template-columns: 1fr; }
+    .pane {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+    }
+    .pane-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .pane.base .pane-label { color: var(--muted); }
+    textarea {
+      width: 100%;
+      min-height: 140px;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text);
+      font-size: 36px;
+      font-weight: 600;
+      line-height: 1.3;
+      resize: vertical;
+    }
+    .pane.kw textarea { font-family: 'KarawangSans', sans-serif; }
+    .pane.base textarea { color: #9ca3af; }
+    .weights { display: grid; gap: 10px; }
+    .weight-row {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      align-items: baseline;
+      gap: 12px;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(35, 42, 56, 0.5);
+    }
+    .weight-row:last-child { border-bottom: none; }
+    .weight-label { font-size: 12px; color: var(--muted); }
+    .weight-sample { font-size: 20px; }
+    @media (max-width: 720px) {
+      .compare { grid-template-columns: 1fr; }
+      .weight-row { grid-template-columns: 1fr; gap: 2px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>KarawangSans</h1>
+        <p class="subtitle">Developer-focused geometric sans-serif &bull; SIL OFL 1.1</p>
+      </div>
+      <div class="actions">
+        <button class="btn" id="copyCss">Copy CSS</button>
+        <a class="btn" href="dist/ttf/KarawangSans-Regular.ttf" download>Download .ttf</a>
+        <a class="btn" href="dist/woff2/KarawangSans-Regular.woff2" download>Download .woff2</a>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="controls">
+        <label>Size <input id="size" type="range" min="14" max="72" value="36" /> <span id="sizeVal">36px</span></label>
+        <label>Weight
+          <select id="weight">
+            <option value="200">200 ExtraLight</option>
+            <option value="300">300 Light</option>
+            <option value="400">400 Regular</option>
+            <option value="500">500 Medium</option>
+            <option value="600" selected>600 SemiBold</option>
+            <option value="700">700 Bold</option>
+            <option value="800">800 ExtraBold</option>
+          </select>
+        </label>
+        <label><input id="italic" type="checkbox" /> Italic</label>
+        <label><input id="split" type="checkbox" checked /> Compare (Plus Jakarta Sans &amp; Switzer)</label>
+      </div>
+
+      <div class="compare" id="compare">
+        <div class="pane kw">
+          <div class="pane-label">KarawangSans</div>
+          <textarea id="testerKw" spellcheck="false">KarawangDev — Build Fast, Ship Local. 0123456789 Il1 O0 => !==</textarea>
+        </div>
+        <div class="pane base" id="pjsPane">
+          <div class="pane-label">Plus Jakarta Sans</div>
+          <textarea id="testerPjs" spellcheck="false" style="font-family: 'PlusJakartaSansBase', sans-serif;">KarawangDev — Build Fast, Ship Local. 0123456789 Il1 O0 => !==</textarea>
+        </div>
+        <div class="pane base" id="swPane">
+          <div class="pane-label">Switzer (Web)</div>
+          <textarea id="testerSw" spellcheck="false" style="font-family: 'Switzer', sans-serif;">KarawangDev — Build Fast, Ship Local. 0123456789 Il1 O0 => !==</textarea>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="weights" id="weights"></div>
+    </section>
+  </div>
+
+  <script>
+    const testerKw = document.getElementById('testerKw');
+    const testerPjs = document.getElementById('testerPjs');
+    const testerSw = document.getElementById('testerSw');
+    const compare = document.getElementById('compare');
+    const pjsPane = document.getElementById('pjsPane');
+    const swPane = document.getElementById('swPane');
+    const size = document.getElementById('size');
+    const weight = document.getElementById('weight');
+    const italic = document.getElementById('italic');
+    const split = document.getElementById('split');
+
+    const testers = [testerKw, testerPjs, testerSw];
+    testers.forEach(src => {
+      src.addEventListener('input', () => {
+        testers.forEach(dst => { if (dst !== src) dst.value = src.value; });
+      });
+    });
+
+    function update() {
+      testers.forEach(el => {
+        el.style.fontSize = size.value + 'px';
+        el.style.fontWeight = weight.value;
+        el.style.fontStyle = italic.checked ? 'italic' : 'normal';
+      });
+      document.getElementById('sizeVal').textContent = size.value + 'px';
+      pjsPane.style.display = split.checked ? 'block' : 'none';
+      swPane.style.display = split.checked ? 'block' : 'none';
+      compare.classList.toggle('single', !split.checked);
+    }
+
+    [size, weight, italic, split].forEach(el => {
+      el.addEventListener('input', update);
+      el.addEventListener('change', update);
+    });
+    update();
+
+    const weights = [
+      [200, 'ExtraLight'], [300, 'Light'], [400, 'Regular'],
+      [500, 'Medium'], [600, 'SemiBold'], [700, 'Bold'], [800, 'ExtraBold'],
+    ];
+    const weightsEl = document.getElementById('weights');
+    weights.forEach(([w, name]) => {
+      const row = document.createElement('div');
+      row.className = 'weight-row';
+      row.innerHTML = `<div class="weight-label">${w} ${name}</div>
+        <div class="weight-sample" style="font-weight:${w}">KARAWANG — KarawangDev CLI (Il1 O0)</div>`;
+      weightsEl.appendChild(row);
+    });
+
+    document.getElementById('copyCss').addEventListener('click', async (e) => {
+      const url = new URL('dist/css/karawang-sans.css', window.location.href).href;
+      await navigator.clipboard.writeText(`<link rel="stylesheet" href="${url}" />`);
+      e.target.textContent = 'Copied!';
+      setTimeout(() => e.target.textContent = 'Copy CSS', 1500);
+    });
+  </script>
+</body>
+</html>
