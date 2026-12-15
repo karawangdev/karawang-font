@@ -1,5 +1,5 @@
 {
-  "name": "karawang-sans",
+  "name": "@karawangdev/karawang-sans",
   "version": "1.0.0",
   "description": "Developer-focused geometric sans-serif font with Karawang industrial 45° chamfer accents.",
   "main": "dist/css/karawang-sans.css",
