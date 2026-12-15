@@ -1,0 +1,129 @@
+/* KarawangSans - Developer-focused fork of Plus Jakarta Sans (SIL OFL 1.1) */
+
+
+
+@font-face {
+  font-family: 'KarawangSans';
+  src: url('../woff2/KarawangSans-ExtraLight.woff2') format('woff2'),
+       url('../ttf/KarawangSans-ExtraLight.ttf') format('truetype');
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'KarawangSans';
+  src: url('../woff2/KarawangSans-ExtraLightItalic.woff2') format('woff2'),
+       url('../ttf/KarawangSans-ExtraLightItalic.ttf') format('truetype');
+  font-weight: 200;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'KarawangSans';
+  src: url('../woff2/KarawangSans-Light.woff2') format('woff2'),
+       url('../ttf/KarawangSans-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'KarawangSans';
+  src: url('../woff2/KarawangSans-LightItalic.woff2') format('woff2'),
+       url('../ttf/KarawangSans-LightItalic.ttf') format('truetype');
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'KarawangSans';
+  src: url('../woff2/KarawangSans-Regular.woff2') format('woff2'),
+       url('../ttf/KarawangSans-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'KarawangSans';
+  src: url('../woff2/KarawangSans-Italic.woff2') format('woff2'),
+       url('../ttf/KarawangSans-Italic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'KarawangSans';
+  src: url('../woff2/KarawangSans-Medium.woff2') format('woff2'),
+       url('../ttf/KarawangSans-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'KarawangSans';
+  src: url('../woff2/KarawangSans-MediumItalic.woff2') format('woff2'),
+       url('../ttf/KarawangSans-MediumItalic.ttf') format('truetype');
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'KarawangSans';
+  src: url('../woff2/KarawangSans-SemiBold.woff2') format('woff2'),
+       url('../ttf/KarawangSans-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'KarawangSans';
+  src: url('../woff2/KarawangSans-SemiBoldItalic.woff2') format('woff2'),
+       url('../ttf/KarawangSans-SemiBoldItalic.ttf') format('truetype');
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'KarawangSans';
+  src: url('../woff2/KarawangSans-Bold.woff2') format('woff2'),
+       url('../ttf/KarawangSans-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'KarawangSans';
+  src: url('../woff2/KarawangSans-BoldItalic.woff2') format('woff2'),
+       url('../ttf/KarawangSans-BoldItalic.ttf') format('truetype');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'KarawangSans';
+  src: url('../woff2/KarawangSans-ExtraBold.woff2') format('woff2'),
+       url('../ttf/KarawangSans-ExtraBold.ttf') format('truetype');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'KarawangSans';
+  src: url('../woff2/KarawangSans-ExtraBoldItalic.woff2') format('woff2'),
+       url('../ttf/KarawangSans-ExtraBoldItalic.ttf') format('truetype');
+  font-weight: 800;
+  font-style: italic;
+  font-display: swap;
+}

@@ -1,0 +1,33 @@
+{
+  "name": "karawang-sans",
+  "version": "1.0.0",
+  "description": "Developer-focused geometric sans-serif font with Karawang industrial 45° chamfer accents.",
+  "main": "dist/css/karawang-sans.css",
+  "style": "dist/css/karawang-sans.css",
+  "files": [
+    "dist/",
+    "OFL.txt",
+    "README.md"
+  ],
+  "keywords": [
+    "font",
+    "sans-serif",
+    "karawang",
+    "karawangsans",
+    "typography",
+    "woff2",
+    "developer-font",
+    "css"
+  ],
+  "author": "KarawangDev",
+  "license": "OFL-1.1",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/karawangdev/karawang-font.git",
+    "directory": "packages/karawang-sans"
+  },
+  "homepage": "https://github.com/karawangdev/karawang-font#readme",
+  "bugs": {
+    "url": "https://github.com/karawangdev/karawang-font/issues"
+  }
+}
