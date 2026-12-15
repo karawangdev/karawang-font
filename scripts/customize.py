@@ -264,8 +264,8 @@ def apply_customizations(font: TTFont) -> None:
     """Apply all KarawangSans developer & uniform Karawang-chamfer glyph edits."""
     stem_w = measure_stem_width(font)
     slant_tan = math.tan(math.radians(-font["post"].italicAngle))
-    cut = max(58.0, min(110.0, stem_w * 0.92))
-    lc_cut = cut * 0.72
+    cut = max(24.0, min(48.0, stem_w * 0.42))
+    lc_cut = cut * 0.75
 
     customize_capital_i(font, stem_w, slant_tan, cut)
     customize_lowercase_l(font, stem_w, slant_tan, lc_cut)
