@@ -44,13 +44,25 @@
 
 ## Web Usage
 
+### Via CDN (jsDelivr)
+
 ```html
-<link rel="stylesheet" href="dist/css/karawang-sans.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/karawang-sans/dist/css/karawang-sans.css" />
 <style>
   body {
     font-family: 'KarawangSans', sans-serif;
   }
 </style>
+```
+
+### Via npm
+
+```bash
+npm install karawang-sans
+```
+
+```js
+import 'karawang-sans';
 ```
 
 ## Repository Structure
