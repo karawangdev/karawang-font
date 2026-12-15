@@ -1,0 +1,222 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TypeTesterWidget from '../components/TypeTesterWidget.astro';
+import {
+  DEVELOPER_FEATURES,
+  FAQ_ITEMS,
+  FONT_WEIGHTS,
+  REPO_URL,
+  SITE_ORIGIN,
+} from '../data/fontCatalog';
+
+const uprightWeights = FONT_WEIGHTS.filter((w) => !w.italic);
+
+const homeSchemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'KarawangSans',
+    url: `${SITE_ORIGIN}/`,
+    inLanguage: 'id-ID',
+    publisher: { '@type': 'Organization', name: 'KarawangDev', url: 'https://karawangdev.com/' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'KarawangSans Font Family',
+    applicationCategory: 'DesignApplication',
+    operatingSystem: 'Windows, macOS, Linux, Web',
+    url: `${SITE_ORIGIN}/`,
+    isAccessibleForFree: true,
+    license: 'https://scripts.sil.org/OFL',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'IDR' },
+    provider: { '@type': 'Organization', name: 'KarawangDev', url: 'https://karawangdev.com/' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: FAQ_ITEMS.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title="KarawangSans — Geometric Developer Font | KarawangDev"
+  description="Font geometric sans-serif gratis dengan aksen industrial chamfer 45° khas Karawang, disambiguasi I/l/1, 14 styles (200–800 + Italic), format WOFF2/TTF/OTF berlisensi SIL OFL 1.1."
+  path="/"
+  activeNav="home"
+  structuredData={homeSchemas}
+>
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="kicker">OPEN SOURCE DEVELOPER FONT · SIL OFL 1.1</span>
+      <h1>KarawangSans — Geometric Sans dengan Chamfer Industrial 45°</h1>
+      <p class="lead">
+        Turunan Plus Jakarta Sans rancangan komunitas <span class="mono">KarawangDev</span> dengan potongan sudut 45° konsisten dan kejelasan <span class="mono">I / l / 1</span>. Tersedia 14 styles lengkap siap pakai via CDN atau download WOFF2, TTF, dan OTF.
+      </p>
+      <div class="hero-actions">
+        <a href="/tester" class="btn btn-primary">Buka Type Tester</a>
+        <a href="/weights" class="btn">Download 14 Styles</a>
+        <a href="/docs" class="btn">CDN &amp; Panduan Pakai</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="container" id="main">
+    <div class="grid-3">
+      <section class="card">
+        <h2>Tujuan</h2>
+        <p class="muted">
+          Memberi developer dan desainer Karawang jenis huruf open-source berkarakter industrial modern yang tajam di UI aplikasi, presentasi teknis, dan dokumentasi kode.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>Cara Penggunaan</h2>
+        <ol class="list-ol">
+          <li>Muat stylesheet langsung dari <span class="mono">/fonts/css/karawang-sans.css</span>.</li>
+          <li>Atau unduh format <span class="mono">WOFF2 / TTF / OTF</span> di <a href="/weights" class="link">Katalog 14 Styles</a>.</li>
+          <li>Uji ukuran &amp; ketebalan langsung di <a href="/tester" class="link">Type Tester</a>.</li>
+        </ol>
+      </section>
+
+      <section class="card">
+        <h2>Cara Kontribusi</h2>
+        <ol class="list-ol">
+          <li>Fork repo <a href={REPO_URL} target="_blank" rel="noopener" class="link">karawangdev/karawang-font</a>.</li>
+          <li>Sesuaikan skrip pembentuk glif di <span class="mono">scripts/customize.py</span>.</li>
+          <li>Bangun ulang via <span class="mono">scripts/build.py</span> lalu kirim Pull Request.</li>
+        </ol>
+      </section>
+    </div>
+
+    <section class="section">
+      <div class="sec-head">
+        <div>
+          <span class="kicker">Interactive Specimen</span>
+          <h2 class="section-title">Coba Cepat Type Tester</h2>
+          <p class="section-desc">Ketik teks apa pun dan ubah ketebalan <span class="mono">200–800</span> serta perbandingan langsung dengan Plus Jakarta Sans.</p>
+        </div>
+        <a href="/tester" class="link mono">Mode Tester Lengkap →</a>
+      </div>
+      <TypeTesterWidget />
+    </section>
+
+    <section class="section">
+      <div class="sec-head">
+        <div>
+          <span class="kicker">Highlights</span>
+          <h2 class="section-title">Karakteristik Anatomi KarawangSans</h2>
+          <p class="section-desc">Dirancang khusus untuk keterbacaan UI &amp; estetika teknik kawasan industri Karawang.</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        {DEVELOPER_FEATURES.map((f) => (
+          <article class="card feature-card">
+            <div class="row-top">
+              <h3>{f.title}</h3>
+              <span class="badge-pill mono">{f.badge}</span>
+            </div>
+            <p class="muted" style="font-size:0.88rem;">{f.desc}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="sec-head">
+        <div>
+          <span class="kicker">Weights</span>
+          <h2 class="section-title">7 Ketebalan Utama (200 – 800)</h2>
+          <p class="section-desc">Setiap bobot memiliki pasangan Italic miring dalam format <span class="mono">WOFF2</span>, <span class="mono">TTF</span>, dan <span class="mono">OTF</span>.</p>
+        </div>
+        <a href="/weights" class="link mono">Unduh Semua 14 Styles →</a>
+      </div>
+      <div class="weights-stack">
+        {uprightWeights.map((w) => (
+          <a href={`/weights#${w.slug}`} class="card weight-row">
+            <div class="wr-meta mono">
+              <span>{w.weightValue}</span>
+              <strong>{w.weightName}</strong>
+            </div>
+            <p class="karawang-font wr-sample" style={`font-weight:${w.weightValue};`}>
+              KarawangDev Builders Ship Reliable Software · Il1 O0
+            </p>
+            <span class="mono wr-dl">Unduh &rarr;</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="sec-head">
+        <div>
+          <h2 class="section-title">Quickstart Web CDN</h2>
+          <p class="section-desc">Pasang di HTML, Astro, Next.js, atau Vite tanpa instalasi package tambahan.</p>
+        </div>
+        <a href="/docs" class="link mono">Dokumentasi Lengkap (CSS / Tailwind / Desktop) →</a>
+      </div>
+      <pre><code>{`<link rel="stylesheet" href="https://font.karawangdev.com/fonts/css/karawang-sans.css" />
+<style>
+  body {
+    font-family: 'KarawangSans', system-ui, sans-serif;
+  }
+</style>`}</code></pre>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">FAQ KarawangSans</h2>
+      <p class="section-desc">Pertanyaan umum mengenai lisensi SIL OFL 1.1, format berkas, dan pemakaian CDN.</p>
+      <div class="faq-list">
+        {FAQ_ITEMS.map((item, idx) => (
+          <details class="card faq-item" open={idx === 0}>
+            <summary>{item.q}</summary>
+            <p class="muted" style="margin-top:0.65rem;font-size:0.9rem;">{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  </main>
+
+  <style>
+    .hero-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin-bottom: 3rem; }
+    @media (max-width: 860px) { .grid-3 { grid-template-columns: 1fr; } }
+    .card h2 { font-size: 1.05rem; margin-bottom: 0.55rem; }
+    .muted { color: var(--muted); font-size: 0.9rem; }
+    .list-ol { padding-left: 1.15rem; color: var(--muted); font-size: 0.88rem; display: flex; flex-direction: column; gap: 0.45rem; }
+    .section { margin-bottom: 3.25rem; }
+    .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.15rem; }
+    .section-title { font-size: 1.35rem; font-weight: 700; margin-bottom: 0.3rem; }
+    .section-desc { color: var(--muted); font-size: 0.92rem; }
+    .link { color: var(--emerald-bright); text-decoration: none; font-size: 0.85rem; }
+    .link:hover { text-decoration: underline; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
+    .row-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.45rem; flex-wrap: wrap; }
+    .feature-card h3 { font-size: 1rem; font-weight: 700; }
+    .badge-pill { font-size: 0.7rem; color: var(--emerald-bright); background: var(--emerald-soft); border: 1px solid rgba(16, 185, 129, 0.25); padding: 0.14rem 0.5rem; border-radius: 999px; }
+    .weights-stack { display: flex; flex-direction: column; gap: 0.65rem; }
+    .weight-row {
+      display: grid;
+      grid-template-columns: 155px 1fr auto;
+      align-items: center;
+      gap: 1rem;
+      text-decoration: none;
+      color: inherit;
+      padding: 1rem 1.25rem;
+    }
+    @media (max-width: 720px) { .weight-row { grid-template-columns: 1fr; gap: 0.4rem; } }
+    .wr-meta { display: flex; align-items: baseline; gap: 0.5rem; font-size: 0.8rem; color: var(--muted); }
+    .wr-meta strong { color: var(--emerald-bright); font-weight: 600; }
+    .wr-sample { font-size: 1.18rem; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .wr-dl { font-size: 0.78rem; color: var(--emerald-bright); }
+    .faq-list { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1rem; }
+    .faq-item summary { cursor: pointer; font-weight: 600; font-size: 0.95rem; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+    .faq-item summary::after { content: '+'; color: var(--emerald-bright); font-family: 'JetBrains Mono', monospace; }
+    .faq-item[open] summary::after { content: '−'; }
+  </style>
+</BaseLayout>

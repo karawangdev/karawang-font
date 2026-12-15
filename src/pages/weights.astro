@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { FONT_WEIGHTS, REPO_URL, SITE_ORIGIN } from '../data/fontCatalog';
+
+const weightsSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Katalog 14 Styles KarawangSans',
+  url: `${SITE_ORIGIN}/weights`,
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: FONT_WEIGHTS.length,
+    itemListElement: FONT_WEIGHTS.map((w, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: w.styleName,
+      url: `${SITE_ORIGIN}/weights#${w.slug}`,
+    })),
+  },
+};
+---
+
+<BaseLayout
+  title="Katalog & Download 14 Styles (WOFF2, TTF, OTF) | KarawangSans"
+  description="Unduh 14 style KarawangSans dari ExtraLight (200) hingga ExtraBold (800) termasuk Italic dalam format WOFF2, TTF, dan OTF."
+  path="/weights"
+  activeNav="weights"
+  breadcrumbs={[{ name: '14 Styles' }]}
+  structuredData={weightsSchema}
+>
+  <main class="container" id="main">
+    <span class="kicker">SIL Open Font License 1.1 · 14 Styles</span>
+    <h1>Katalog Bobot &amp; Unduhan</h1>
+    <p class="lead">
+      Pilih bobot yang kamu butuhkan dalam format <span class="mono" style="color:var(--emerald-bright);">.woff2</span> (web), <span class="mono">.ttf</span> (desktop/mobile), atau <span class="mono">.otf</span> (desain).
+    </p>
+
+    <div class="weights-grid">
+      {FONT_WEIGHTS.map((w) => (
+        <article id={w.slug} class="card w-card">
+          <div class="top-row">
+            <span class="badge-pill mono">{w.weightValue} · {w.italic ? 'Italic' : 'Upright'}</span>
+            <span class="mono" style="font-size:0.72rem;color:var(--subtle);">{w.fileStem}</span>
+          </div>
+          <h2>{w.weightName}</h2>
+          <p
+            class="karawang-font sample-preview"
+            style={`font-weight:${w.weightValue};font-style:${w.italic ? 'italic' : 'normal'};`}
+          >
+            KarawangDev · Aa Bb Il1 0O 45°
+          </p>
+          <p class="desc">{w.useCase}</p>
+          <div class="actions">
+            <a href={`/fonts/woff2/${w.fileStem}.woff2`} download class="btn" style="padding:0.4rem 0.75rem;font-size:0.78rem;">&darr; WOFF2</a>
+            <a href={`/fonts/ttf/${w.fileStem}.ttf`} download class="btn" style="padding:0.4rem 0.75rem;font-size:0.78rem;">&darr; TTF</a>
+            <a href={`/fonts/otf/${w.fileStem}.otf`} download class="btn" style="padding:0.4rem 0.75rem;font-size:0.78rem;">&darr; OTF</a>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="card" style="margin-top:2rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;">
+      <div>
+        <strong>Butuh seluruh folder <span class="mono">dist/</span> &amp; skrip Python build-nya?</strong>
+        <p style="color:var(--muted);font-size:0.88rem;margin-top:0.2rem;">Clone repository KarawangSans di GitHub.</p>
+      </div>
+      <a href={REPO_URL} target="_blank" rel="noopener" class="btn btn-primary">Buka GitHub Repository &rarr;</a>
+    </div>
+  </main>
+
+  <style>
+    .weights-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.15rem; }
+    .w-card { display: flex; flex-direction: column; gap: 0.6rem; }
+    .top-row { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .badge-pill { font-size: 0.72rem; color: var(--emerald-bright); background: var(--emerald-soft); padding: 0.18rem 0.55rem; border-radius: 6px; }
+    h2 { font-size: 1.05rem; font-weight: 700; }
+    .sample-preview {
+      font-size: 1.35rem;
+      background: #09090b;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem 0.9rem;
+      color: var(--text);
+    }
+    .desc { font-size: 0.86rem; color: var(--muted); }
+    .actions { display: flex; gap: 0.45rem; margin-top: auto; padding-top: 0.25rem; flex-wrap: wrap; }
+  </style>
+</BaseLayout>

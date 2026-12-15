@@ -1,0 +1,132 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_ORIGIN } from '../data/fontCatalog';
+
+const docsSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: 'Dokumentasi CDN & Self-Host KarawangSans',
+  url: `${SITE_ORIGIN}/docs`,
+  author: { '@type': 'Organization', name: 'KarawangDev', url: 'https://karawangdev.com/' },
+};
+---
+
+<BaseLayout
+  title="CDN, Self-Host & Desktop Docs | KarawangSans"
+  description="Panduan memasang font KarawangSans di website lewat CDN CSS, @font-face self-host, Tailwind CSS, dan instalasi desktop (macOS/Windows/Linux)."
+  path="/docs"
+  activeNav="docs"
+  breadcrumbs={[{ name: 'CDN & Docs' }]}
+  structuredData={docsSchema}
+>
+  <main class="container" id="main" style="max-width: 960px;">
+    <span class="kicker">CDN · Self-Host · Desktop</span>
+    <h1>Dokumentasi KarawangSans</h1>
+    <p class="lead">
+      Gunakan endpoint CSS gratis <span class="mono" style="color:var(--emerald-bright)">{SITE_ORIGIN}/fonts/css/karawang-sans.css</span> dengan header CORS aktif dan cache edge 1 tahun.
+    </p>
+
+    <div class="grid-info">
+      <div class="card">
+        <p class="lbl mono">STYLESHEET CDN</p>
+        <p class="mono ep-text">{SITE_ORIGIN}/fonts/css/karawang-sans.css</p>
+      </div>
+      <div class="card">
+        <p class="lbl mono">LISENSI RESMI</p>
+        <p style="font-size:0.9rem;color:var(--muted);margin-top:0.35rem;">
+          SIL Open Font License 1.1 (<a href="/OFL.txt" style="color:var(--emerald-bright);text-decoration:none;">baca OFL.txt &rarr;</a>) — bebas dipakai komersial maupun open source.
+        </p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top: 1.5rem;">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="cdn" type="button">HTML / CDN CSS</button>
+        <button class="tab-btn" data-tab="tailwind" type="button">Tailwind CSS</button>
+        <button class="tab-btn" data-tab="selfhost" type="button">Self-Host @font-face</button>
+        <button class="tab-btn" data-tab="desktop" type="button">Desktop &amp; Build Source</button>
+      </div>
+      <pre><code id="codeBlock"></code></pre>
+    </div>
+  </main>
+
+  <script>
+    const SNIPPETS: Record<string, string> = {
+      cdn: `<!-- Tambahkan di dalam <head> -->
+<link rel="preconnect" href="https://font.karawangdev.com" crossorigin />
+<link rel="stylesheet" href="https://font.karawangdev.com/fonts/css/karawang-sans.css" />
+
+<style>
+  body {
+    font-family: 'KarawangSans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+</style>`,
+      tailwind: `// tailwind.config.mjs
+export default {
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: ['KarawangSans', 'system-ui', '-apple-system', 'sans-serif'],
+      },
+    },
+  },
+};`,
+      selfhost: `@font-face {
+  font-family: 'KarawangSans';
+  src: url('/fonts/KarawangSans-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'KarawangSans';
+  src: url('/fonts/KarawangSans-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}`,
+      desktop: `# Clone repo lalu install seluruh .otf atau .ttf:
+git clone https://github.com/karawangdev/karawang-font.git
+
+# macOS:
+cp karawang-font/dist/otf/*.otf ~/Library/Fonts/
+
+# Linux:
+mkdir -p ~/.local/share/fonts/KarawangSans
+cp karawang-font/dist/otf/*.otf ~/.local/share/fonts/KarawangSans/ && fc-cache -fv`,
+    };
+
+    const codeBlock = document.getElementById('codeBlock');
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    if (codeBlock) codeBlock.textContent = SNIPPETS.cdn;
+
+    tabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-tab') || 'cdn';
+        tabBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        if (codeBlock && SNIPPETS[key]) codeBlock.textContent = SNIPPETS[key];
+      });
+    });
+  </script>
+
+  <style>
+    .grid-info { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+    .lbl { font-size: 0.72rem; color: var(--emerald-bright); letter-spacing: 0.06em; }
+    .ep-text { font-size: 0.86rem; margin-top: 0.35rem; color: var(--text); word-break: break-all; }
+    .tabs { display: flex; gap: 0.5rem; margin-bottom: 0.85rem; flex-wrap: wrap; }
+    .tab-btn {
+      background: #09090b;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 0.38rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .tab-btn.active, .tab-btn:hover { border-color: var(--emerald); color: var(--text); background: var(--emerald-soft); }
+  </style>
+</BaseLayout>

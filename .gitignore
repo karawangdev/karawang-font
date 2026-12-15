@@ -3,3 +3,9 @@ upstream/
 __pycache__/
 *.pyc
 .DS_Store
+node_modules/
+.astro/
+site-dist/
+public/fonts/
+public/assets/
+public/OFL.txt

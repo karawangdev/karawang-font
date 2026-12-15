@@ -1,0 +1,150 @@
+---
+---
+
+<div class="card tester-widget" id="tester-widget">
+  <div class="tt-controls">
+    <div class="tt-weights" id="tt-weights" role="group" aria-label="Pilih ketebalan font">
+      {[200, 300, 400, 500, 600, 700, 800].map((w) => (
+        <button type="button" class={`tt-btn mono ${w === 600 ? 'active' : ''}`} data-weight={w}>{w}</button>
+      ))}
+      <button type="button" class="tt-btn mono" id="tt-italic-btn" aria-pressed="false">Italic</button>
+    </div>
+
+    <div class="tt-sliders">
+      <label class="mono">
+        Size: <span id="tt-size-val">32px</span>
+        <input type="range" id="tt-size" min="14" max="72" value="32" />
+      </label>
+      <label class="mono">
+        Tracking: <span id="tt-track-val">-0.02em</span>
+        <input type="range" id="tt-track" min="-5" max="12" value="-2" />
+      </label>
+    </div>
+  </div>
+
+  <textarea
+    id="tt-input"
+    class="tt-canvas karawang-font"
+    rows="3"
+    aria-label="Live type tester KarawangSans"
+  >KARAWANGDEV · Build Il1 O0 &amp; 45° Industrial Chamfer!</textarea>
+
+  <div class="tt-compare">
+    <div class="tt-comp-box">
+      <span class="mono tt-comp-label">KarawangSans (45° Chamfer + Disambiguated I/l/1)</span>
+      <p class="karawang-font tt-comp-sample">ABCDEFGHIKLMNOPRSTUVWXYZ · il1 | 0O · 1,291 mdpl</p>
+    </div>
+    <div class="tt-comp-box">
+      <span class="mono tt-comp-label">Plus Jakarta Sans (Upstream Base)</span>
+      <p style="font-family:'Plus Jakarta Sans',sans-serif;" class="tt-comp-sample">ABCDEFGHIKLMNOPRSTUVWXYZ · il1 | 0O · 1,291 mdpl</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  const input = document.getElementById('tt-input') as HTMLTextAreaElement | null;
+  const sizeSlider = document.getElementById('tt-size') as HTMLInputElement | null;
+  const trackSlider = document.getElementById('tt-track') as HTMLInputElement | null;
+  const sizeVal = document.getElementById('tt-size-val');
+  const trackVal = document.getElementById('tt-track-val');
+  const italicBtn = document.getElementById('tt-italic-btn');
+  const weightBtns = document.querySelectorAll<HTMLButtonElement>('#tt-weights [data-weight]');
+
+  let currentWeight = 600;
+  let currentItalic = false;
+
+  function applyTypography() {
+    if (!input) return;
+    const size = Number(sizeSlider?.value || 32);
+    const tracking = Number(trackSlider?.value || -2) / 100;
+    input.style.fontWeight = String(currentWeight);
+    input.style.fontStyle = currentItalic ? 'italic' : 'normal';
+    input.style.fontSize = `${size}px`;
+    input.style.letterSpacing = `${tracking}em`;
+    if (sizeVal) sizeVal.textContent = `${size}px`;
+    if (trackVal) trackVal.textContent = `${tracking.toFixed(2)}em`;
+  }
+
+  weightBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      currentWeight = Number(btn.dataset.weight || 400);
+      weightBtns.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      applyTypography();
+    });
+  });
+
+  italicBtn?.addEventListener('click', () => {
+    currentItalic = !currentItalic;
+    italicBtn.classList.toggle('active', currentItalic);
+    italicBtn.setAttribute('aria-pressed', String(currentItalic));
+    applyTypography();
+  });
+
+  sizeSlider?.addEventListener('input', applyTypography);
+  trackSlider?.addEventListener('input', applyTypography);
+  applyTypography();
+</script>
+
+<style>
+  .tt-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+  }
+  .tt-weights { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .tt-btn {
+    background: #09090b;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 0.35rem 0.65rem;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .tt-btn.active, .tt-btn:hover {
+    border-color: var(--emerald);
+    color: var(--emerald-bright);
+    background: var(--emerald-soft);
+  }
+  .tt-sliders { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+  .tt-sliders label {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.76rem;
+    color: var(--muted);
+  }
+  .tt-sliders input[type='range'] { accent-color: var(--emerald); cursor: pointer; }
+  .tt-canvas {
+    width: 100%;
+    background: #09090b;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--text);
+    padding: 1.15rem;
+    resize: vertical;
+    line-height: 1.3;
+    outline: none;
+  }
+  .tt-canvas:focus { border-color: var(--emerald); }
+  .tt-compare {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+    margin-top: 1rem;
+  }
+  @media (max-width: 780px) { .tt-compare { grid-template-columns: 1fr; } }
+  .tt-comp-box {
+    background: #09090b;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.85rem 1rem;
+  }
+  .tt-comp-label { display: block; font-size: 0.72rem; color: var(--emerald-bright); margin-bottom: 0.35rem; }
+  .tt-comp-sample { font-size: 1.05rem; font-weight: 600; letter-spacing: -0.01em; word-break: break-word; }
+</style>

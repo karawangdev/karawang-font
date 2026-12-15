@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TypeTesterWidget from '../components/TypeTesterWidget.astro';
+import { FONT_WEIGHTS, SITE_ORIGIN } from '../data/fontCatalog';
+---
+
+<BaseLayout
+  title="Type Tester & Specimen | KarawangSans"
+  description="Uji coba interaktif KarawangSans: ubah bobot 200–800, italic, tracking, ukuran teks, dan cek spesimen visual chamfer 45°."
+  path="/tester"
+  activeNav="tester"
+  breadcrumbs={[{ name: 'Type Tester' }]}
+  structuredData={{
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'KarawangSans Type Tester',
+    url: `${SITE_ORIGIN}/tester`,
+    applicationCategory: 'DesignApplication',
+    isAccessibleForFree: true,
+  }}
+>
+  <main class="container" id="main">
+    <span class="kicker">Interactive Specimen Lab</span>
+    <h1>KarawangSans Type Tester</h1>
+    <p class="lead">
+      Eksperimen langsung dengan seluruh bobot <span class="mono">200–800</span>, tracking huruf, dan bandingkan glif chamfer 45° secara real-time.
+    </p>
+
+    <TypeTesterWidget />
+
+    <section class="grid-specimen">
+      <div class="card">
+        <span class="kicker" style="margin-bottom:0.6rem;">Type Specimen Poster</span>
+        <img src="/assets/specimen.png" alt="KarawangSans Type Specimen Sheet" width="1200" height="800" loading="lazy" class="spec-img" />
+      </div>
+
+      <div class="card">
+        <span class="kicker" style="margin-bottom:0.6rem;">Waterfall (200 → 800)</span>
+        <div class="waterfall">
+          {FONT_WEIGHTS.filter((w) => !w.italic).map((w) => (
+            <div class="wf-row">
+              <span class="mono wf-tag">{w.weightValue}</span>
+              <span class="karawang-font wf-txt" style={`font-weight:${w.weightValue};`}>
+                The quick brown fox jumps over Il1 &amp; Karawang 1291
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <style>
+    .grid-specimen {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.25rem;
+      margin-top: 2rem;
+    }
+    .spec-img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); display: block; }
+    .waterfall { display: flex; flex-direction: column; gap: 0.8rem; }
+    .wf-row { display: grid; grid-template-columns: 44px 1fr; align-items: baseline; gap: 0.75rem; border-bottom: 1px solid var(--border); padding-bottom: 0.6rem; }
+    .wf-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .wf-tag { font-size: 0.74rem; color: var(--emerald-bright); }
+    .wf-txt { font-size: 1.02rem; }
+  </style>
+</BaseLayout>
